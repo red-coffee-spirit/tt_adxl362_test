@@ -13,7 +13,9 @@ from cocotb.triggers import ClockCycles, RisingEdge
 CLK_NS = 20          # 50 MHz, the Tiny Tapeout shuttle clock
 CLKS_PER_BIT = 434   # must match the module's UART_CLKS_PER_BIT
 
-CS, SCLK, MOSI, MISO = 0, 1, 2, 3   # bit positions in uio
+# Bit positions in uio. Digilent Pmod Interface Type 2 order:
+# CS, MOSI, MISO, SCK on pins 1-4.
+CS, MOSI, MISO, SCLK = 0, 1, 2, 3
 INS_READ = 0x0B
 
 REGS = {
@@ -99,8 +101,8 @@ async def test_adxl362(dut):
     cocotb.start_soon(adxl362_dummy(dut))
     await ClockCycles(dut.clk, 10)
 
-    assert int(dut.uio_oe.value) == 0b0000_0111, \
-        f"uio_oe is {int(dut.uio_oe.value):#010b}, expected 0b00000111"
+    assert int(dut.uio_oe.value) == 0b0000_1011, \
+        f"uio_oe is {int(dut.uio_oe.value):#010b}, expected 0b00001011"
 
     line = await uart_capture(dut, len(EXPECTED))
     dut._log.info(f"UART: {line!r}")

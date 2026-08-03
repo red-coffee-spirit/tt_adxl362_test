@@ -8,10 +8,13 @@
 // Pin mapping:
 //   uo[0] : UART TX
 //   uo[1] : DEV_OK (sensor detected)
-//   uio[0]: SPI CS_N
-//   uio[1]: SPI SCLK
-//   uio[2]: SPI MOSI
-//   uio[3]: SPI MISO
+//   uio[0]: SPI CS_N   (out)
+//   uio[1]: SPI MOSI   (out)
+//   uio[2]: SPI MISO   (in)
+//   uio[3]: SPI SCLK   (out)
+//
+// The uio order is Digilent Pmod Interface Type 2 (SPI): CS, MOSI,
+// MISO, SCK on pins 1-4. A Pmod ACL2 for example, could be used.
 //
 // Configured for the Tiny Tapeout 50 MHz clock:
 //   SPI: 1 MHz
@@ -45,9 +48,10 @@ module tt_um_adxl362_test (
   );
 
   assign uo_out  = {6'b0, dev_ok, uart_line};
-  assign uio_out = {5'b0, spi_mosi, spi_sclk, spi_cs_n};
-  assign uio_oe  = 8'b0000_0111;              // cs/sclk/mosi driven, miso input
+  assign uio_out = {4'b0, spi_sclk, 1'b0, spi_mosi, spi_cs_n};
+  assign uio_oe  = 8'b0000_1011;   // cs/mosi/sclk driven, miso input
 
-  wire unused = &{1'b0, ena, ui_in, uio_in[7:4], uio_in[2:0], 1'b0};
+
+  wire unused = &{1'b0, ena, ui_in, uio_in[7:3], uio_in[1:0], 1'b0};
 endmodule
 `default_nettype wire
