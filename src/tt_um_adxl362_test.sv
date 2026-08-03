@@ -30,7 +30,7 @@ module tt_um_adxl362_test (
   input  wire       clk,
   input  wire       rst_n
 );
-  wire spi_sclk, spi_mosi, spi_cs_n, uart_line, dev_ok;
+  wire spi_sclk, spi_mosi, spi_cs_n, spi_miso, uart_line, dev_ok;
 
   adxl362_stream #(
     .SPI_CLK_DIV(25),
@@ -42,15 +42,15 @@ module tt_um_adxl362_test (
     .spi_sclk(spi_sclk),
     .spi_mosi(spi_mosi),
     .spi_cs_n(spi_cs_n),
-    .spi_miso(uio_in[3]),
+    .spi_miso(spi_miso),
     .uart_tx_o(uart_line),
     .o_dev_ok(dev_ok)
   );
-
-  assign uo_out  = {6'b0, dev_ok, uart_line};
-  assign uio_out = {4'b0, spi_sclk, 1'b0, spi_mosi, spi_cs_n};
-  assign uio_oe  = 8'b0000_1011;   // cs/mosi/sclk driven, miso input
-
+  
+  assign spi_miso = uio_in[2];
+  assign uo_out   = {6'b0, dev_ok, uart_line};
+  assign uio_out  = {4'b0, spi_sclk, 1'b0, spi_mosi, spi_cs_n};
+  assign uio_oe   = 8'b0000_1011;   // cs/mosi/sclk driven, miso input
 
   wire unused = &{1'b0, ena, ui_in, uio_in[7:3], uio_in[1:0], 1'b0};
 endmodule
