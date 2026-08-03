@@ -9,8 +9,6 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
-
 Reads an ADXL362 accelerometer over SPI and streams the samples as text on a UART.
 
 On reset it reads DEVID_AD and checks it returns 0xAD, raising uo[1] "dev_ok" if so. POWER_CTL is then written to enter measurement mode. Then @10Hz it reads XDATA_L..ZDATA_H and prints a line as follows over UART @ 115200 baud:
@@ -25,8 +23,6 @@ ui_in is unused.
 uo[7:2] are driven low.
 
 ## How to test
-
-Explain how to use your project
 
 Plug a Pmod ACL2 into the bidirectional PMOD connector, set the clock to 50 MHz, and press reset.
 
